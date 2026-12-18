@@ -33,6 +33,7 @@ jobs:
           push: true
           tags: |
             proit365/multikey-auth-demo-server:latest
+            proit365/multikey-auth-demo-server:1.0.1
             proit365/multikey-auth-demo-server:sha-${{ github.sha }}
 
       - name: Build and push client image
@@ -43,4 +44,23 @@ jobs:
           push: true
           tags: |
             proit365/multikey-auth-demo-client:latest
+            proit365/multikey-auth-demo-client:1.0.1
             proit365/multikey-auth-demo-client:sha-${{ github.sha }}
+
+      - name: Update server Docker Hub overview
+        uses: peter-evans/dockerhub-description@v4
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+          repository: proit365/multikey-auth-demo-server
+          short-description: "MKAP PHP server Docker demo"
+          readme-filepath: ./README.md
+
+      - name: Update client Docker Hub overview
+        uses: peter-evans/dockerhub-description@v4
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+          repository: proit365/multikey-auth-demo-client
+          short-description: "MKAP Node.js demo client"
+          readme-filepath: ./README.md
